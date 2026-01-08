@@ -1,0 +1,17 @@
+file -f -new;
+
+global float $speed = 1.0;
+
+proc createVehicle()
+
+{
+	file -i "VehDemoVehicle.ma"; //this loads the vehicle into the scene
+	group -n wheel wheelFL wheelFR wheelRL wheelRR;
+	parent wheel body;
+
+	expression -o "wheelFL" -s "wheelFL.ry=time*-$speed;"; //this sets the wheels speed
+	expression -o "wheelFR" -s "wheelFR.ry=wheelFL.ry;";   //and then this sets all variables of the other wheels to the front left wheel
+	expression -o "wheelRL" -s "wheelRL.ry=wheelFL.ry;";
+	expression -o "wheelRR" -s "wheelRR.ry=wheelFL.ry;";
+}
+
